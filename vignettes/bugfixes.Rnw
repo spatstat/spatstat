@@ -1143,7 +1143,10 @@ the presence of a bug is obvious, and the bug would not have misled the user.
     window, network segments which crossed the boundary of this window
     were not correctly handled in some cases.
     \bugin{spatstat.linnet 3.0-2}{december 2022}{spatstat.linnet 3.2-6}{may 2025}
- 
+ \item \texttt{colourmap}:
+    If \texttt{range} specified an interval of length 0,
+    the resulting colour map was malformed.
+    \bugbefore{spatstat.geom 2.0-1}{march 2021}{spatstat.geom 3.8-4}{november 2026}
 \end{itemize}
 
 \begin{thebibliography}{1}

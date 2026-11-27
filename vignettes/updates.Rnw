@@ -348,6 +348,9 @@ Here is the text from the `overview' sections of
 the News and Release Notes for each update. 
 
 \begin{itemize}
+\item Bootstrap aggregation method for estimating point process intensity.
+\item Modified Jones-Foster correction for pair correlation functions.
+\item New option for boundary correction at zero in one-dimensional density estimation.
 \item Adaptive kernel estimation of relative risk.
 \item Transect of a spatial function.
 \item Transect of an image on a network.
@@ -2952,8 +2955,16 @@ listed alphabetically.
    Argument \texttt{marktransform} renamed \texttt{transform} for consistency.
    \end{itemize}
    
- \item \texttt{densityBC}:
+ \item \texttt{densityAdaptiveKernel.default}:
    \begin{itemize}
+   \item New option \texttt{zerocor="stableJF"} 
+     for improved numerical stability.
+   \end{itemize}
+
+ \item \texttt{densityBC}:
+   \begin{itemize} 
+   \item New option \texttt{zerocor="stableJF"} 
+     for improved numerical stability.
    \item accelerated
    \item new argument \texttt{xout}
    \end{itemize}
@@ -3034,9 +3045,17 @@ listed alphabetically.
    Argument \texttt{X} changed to \texttt{x} for consistency.
    
  \item \texttt{densityVoronoi.ppp}:
-       Behaviour improved in cases where \texttt{f} is extremely close to
-       0 or 1.
-
+   \begin{itemize}
+   \item
+     Now supports ``bagging'' (bootstrap aggregation) estimator.
+   \item 
+     New arguments \texttt{bagging}, \texttt{radius}, 
+     \texttt{adaptive}, \texttt{adjust}, \texttt{alpha}.
+   \item 
+     Behaviour improved in cases where \texttt{f} is extremely close to
+     0 or 1.
+   \end{itemize}
+   
  \item \texttt{density.psp}:
    \begin{itemize}
    \item Now accepts argument \texttt{rule.pix} passed to \texttt{owin2mask}.
@@ -4294,6 +4313,11 @@ listed alphabetically.
    
  \item \texttt{pcf.ppp}:
    \begin{itemize}
+   \item New option \texttt{zerocor="stableJF"}
+     is a modification of \texttt{zerocor="JonesFoster"}
+     designed to be more stable to numerical error in small samples.
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
    \item The default value of \texttt{divisor} has temporarily reverted to 
      \texttt{"r"} pending further investigation.
    \item Changed rule for converting bandwidths when 
@@ -4321,8 +4345,13 @@ listed alphabetically.
    \end{itemize}
 
  \item \texttt{pcfcross}, \texttt{pcfdot}:
+   \begin{itemize}
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
+   \item 
    Shortened list of formal arguments (other arguments pass to
    \texttt{pcfmulti}).
+   \end{itemize}
    
  \item \texttt{pcfcross}, \texttt{pcfdot}, \texttt{pcfmulti}:
    \begin{itemize}
@@ -4337,6 +4366,8 @@ listed alphabetically.
     
  \item \texttt{pcfcross.inhom}, \texttt{pcfdot.inhom}:
    \begin{itemize}
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
    \item 
      Now recognise argument \texttt{ratio}.
     If \texttt{ratio=TRUE}, the numerator and denominator of each estimate
@@ -4357,6 +4388,11 @@ listed alphabetically.
 
  \item \texttt{pcfinhom}:
    \begin{itemize}
+   \item New option \texttt{zerocor="stableJF"}
+     is a modification of \texttt{zerocor="JonesFoster"}
+     designed to be more stable to numerical error in small samples.
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
    \item The default value of \texttt{divisor} has temporarily reverted to 
      \texttt{"r"} pending further investigation.
    \item The default value of \texttt{divisor} has changed to \texttt{"a"},
@@ -4389,9 +4425,17 @@ listed alphabetically.
 
    
  \item \texttt{pcfmulti}:
-       New arguments \texttt{h}, \texttt{bw.args}, \texttt{adjust}, 
+   \begin{itemize}
+   \item New option \texttt{zerocor="stableJF"}
+     is a modification of \texttt{zerocor="JonesFoster"}
+     designed to be more stable to numerical error in small samples.
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
+   \item 
+     New arguments \texttt{h}, \texttt{bw.args}, \texttt{adjust}, 
        \texttt{zerocor}, \texttt{nsmall}, \texttt{gref}, 
        \texttt{tau}, \texttt{close}.
+   \end{itemize}
        
  \item \texttt{pcfmulti}:
    \begin{itemize}
@@ -4408,7 +4452,17 @@ listed alphabetically.
        \texttt{zerocor}, \texttt{nsmall}, \texttt{gref}, 
        \texttt{tau}, \texttt{close}.
    \end{itemize}
+
    
+ \item \texttt{pcfmulti.inhom}:
+   \begin{itemize}
+   \item New option \texttt{zerocor="stableJF"}
+     is a modification of \texttt{zerocor="JonesFoster"}
+     designed to be more stable to numerical error in small samples.
+   \item In cases where the default value of \texttt{zerocor}
+     was \texttt{"JonesFoster"}, the new default is \texttt{zerocor="stableJF"}.
+   \end{itemize}
+
  \item \texttt{persist}: Now accepts an object of class \texttt{"clustermodel"}.
    
  \item \code{persp.funxy}:
@@ -4527,6 +4581,10 @@ listed alphabetically.
    
  \item \texttt{plot.im}:
    \begin{itemize}
+   \item New arguments \texttt{ribxlim}, \texttt{ribylim}
+     control the position of the colour ribbon,
+     overriding the default rule.
+   \item Improved rule for layout of text labels.
    \item New argument \texttt{opacity} controls semi-transparency of colours.
    \item The position of text next to the colour ribbon can now be
      controlled by \verb!riblab$side!. 
@@ -5381,6 +5439,10 @@ listed alphabetically.
    \item New argument \texttt{root} specifies whether to apply a 
      square root transformation.
    \end{itemize}
+   
+   
+ \item \texttt{rotate.infline}:
+   New argument \texttt{centre} determines the centre of rotation.
  
  \item \texttt{rotmean}:
    \begin{itemize}
